@@ -3,8 +3,11 @@ package com.example.userduoc.repository;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import com.example.userduoc.model.Libro;
 
+@Repository
 public class LibroRepository {
 
     private List<Libro> listaLibros = new ArrayList<>();
@@ -60,5 +63,14 @@ public class LibroRepository {
         return libro1;
 
     }
+
+    public void EliminarLibro(int id){
+        Libro libro = BuscarPorId(id);
+        if (libro != null){
+            listaLibros.remove(libro);
+        }
+    }
+
+
 
 }
